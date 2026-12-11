@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jurassic Lab — Explore the Lost World</title>
+  <meta name="claude:search" content="Jurassic Lab is an interactive 3D explorable about dinosaurs, built with Three.js. Visitors travel through five prehistoric landscapes, rotate eight dinosaur models, dig up and identify fossils, compare sizes, scrub a Mesozoic timeline, run an extinction experiment, hear reconstructed sounds and take a quiz. It looks like a dark jungle expedition game with glassy panels and lava-orange highlights.">
+  <meta name="description" content="An interactive 3D prehistoric exploration: discover dinosaurs, dig fossils, experiment with science.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1a13'/%3E%3Cpath d='M5 22c4-1 6-6 10-9s9-3 12-7c1 4-1 8-5 10 2 1 3 3 3 6-3-2-6-2-9-1-4 1-7 2-11 1z' fill='%23ff7a3d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- The import map lets every module write `import * as THREE from 'three'`
+       while the files come from our own /vendor folder (works offline, no CDN). -->
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <!-- ===== Boot / loading screen ===== -->
+  <div id="boot" class="boot" role="status" aria-live="polite">
+    <div class="boot-inner">
+      <svg class="boot-fossil" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2" opacity=".25"/>
+        <path d="M60 14c22 0 40 18 40 40 0 16-10 24-22 24-10 0-16-7-16-15 0-7 5-11 11-11 5 0 8 3 8 7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <h1 class="boot-title">Jurassic Lab</h1>
+      <p class="boot-msg" id="boot-msg">Preparing the expedition…</p>
+      <div class="bar"><span id="boot-bar"></span></div>
+      <p class="boot-sub" id="boot-sub">&nbsp;</p>
+    </div>
+  </div>
+
+  <!-- ===== Header & navigation ===== -->
+  <header class="top">
+    <a href="#" class="brand" aria-label="Jurassic Lab home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22c4-1 6-6 10-9s9-3 12-7c1 4-1 8-5 10 2 1 3 3 3 6-3-2-6-2-9-1-4 1-7 2-11 1z" fill="currentColor"/></svg>
+      <span>Jurassic&nbsp;Lab</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#lost-world" data-route="lost-world"><b>1</b>Lost World</a>
+      <a href="#database" data-route="database"><b>2</b>Dinosaurs</a>
+      <a href="#chronicles" data-route="chronicles"><b>3</b>Chronicles</a>
+      <a href="#fossil-lab" data-route="fossil-lab"><b>4</b>Fossil Lab</a>
+      <a href="#size-lab" data-route="size-lab"><b>5</b>Size Lab</a>
+      <a href="#timeline" data-route="timeline"><b>6</b>Timeline</a>
+      <a href="#extinction" data-route="extinction"><b>7</b>Extinction</a>
+      <a href="#sounds" data-route="sounds"><b>8</b>Sounds</a>
+      <a href="#challenge" data-route="challenge"><b>9</b>Challenge</a>
+    </nav>
+    <div class="top-tools">
+      <button class="icon-btn" id="sound-toggle" aria-pressed="false" title="Jungle ambience (off)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="waves" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="sr">Toggle ambience</span>
+      </button>
+      <button class="passport-btn" id="passport-btn" title="Explorer passport">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="ring-bg"/><circle cx="18" cy="18" r="15" class="ring" id="passport-ring"/></svg>
+        <span id="passport-pct">0%</span>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" title="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="sr">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Views: each section module renders into its own <section> ===== -->
+  <main id="views">
+    <section class="view" id="view-lost-world" data-kind="3d" aria-label="Lost World"></section>
+    <section class="view" id="view-database" data-kind="3d" aria-label="Dinosaur database"></section>
+    <section class="view scroll-view" id="view-chronicles" aria-label="The Lost World Chronicles"></section>
+    <section class="view scroll-view" id="view-fossil-lab" aria-label="Fossil discovery lab"></section>
+    <section class="view" id="view-size-lab" data-kind="3d" aria-label="Dinosaur size lab"></section>
+    <section class="view scroll-view" id="view-timeline" aria-label="Prehistoric timeline"></section>
+    <section class="view scroll-view" id="view-extinction" aria-label="Extinction lab"></section>
+    <section class="view scroll-view" id="view-sounds" aria-label="Sound experience"></section>
+    <section class="view scroll-view" id="view-challenge" aria-label="Final challenge"></section>
+  </main>
+
+  <!-- Section loading veil + error panel (shared) -->
+  <div class="veil" id="veil" hidden><div class="spinner"></div><p id="veil-msg">Loading…</p></div>
+  <div class="toast" id="toast" role="alert" hidden></div>
+
+  <!-- Explorer passport dialog -->
+  <dialog id="passport" class="passport">
+    <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
+    <h2>Explorer passport</h2>
+    <p class="muted">Stamps you have earned across the lab. Progress is saved in this browser only.</p>
+    <ul id="passport-list" class="stamps"></ul>
+    <button class="btn ghost small" id="passport-reset" type="button">Reset progress</button>
+  </dialog>
+
+  <noscript><p class="noscript">Jurassic Lab needs JavaScript turned on.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

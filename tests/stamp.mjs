@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({executablePath:'/usr/bin/google-chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const p = await b.newPage({viewport:{width:1200,height:900}});
+await p.goto('http://localhost:8765/index.html#challenge', {waitUntil:'load'});
+await p.waitForFunction(()=>!document.getElementById('boot'), null, {timeout:90000});
+await p.evaluate(()=>window.JL_award('champion','passed','Challenge passed with 9/10'));
+await p.waitForTimeout(300);
+await p.click('#passport-btn'); await p.waitForTimeout(300);
+const rows = await p.locator('.stamps li').allTextContents();
+console.log(rows.map(r=>r.replace(/\s+/g,' ').trim()).join('\n'));
+console.log('ring:', await p.textContent('#passport-pct'));
+await p.screenshot({path:'/tmp/passport.png'});
+await b.close();

@@ -1,0 +1,13 @@
+{
+  "note": "file = GLB path; length = real body length in metres the app will scale the model to (null = use the model's own units, which are already metres for the built-in models).",
+  "models": {
+    "trex":            { "file": "models/trex.glb",            "length": null },
+    "triceratops":     { "file": "models/triceratops.glb",     "length": null },
+    "velociraptor":    { "file": "models/velociraptor.glb",    "length": null },
+    "brachiosaurus":   { "file": "models/brachiosaurus.glb",   "length": null },
+    "stegosaurus":     { "file": "models/stegosaurus.glb",     "length": null },
+    "spinosaurus":     { "file": "models/spinosaurus.glb",     "length": null },
+    "ankylosaurus":    { "file": "models/ankylosaurus.glb",    "length": null },
+    "parasaurolophus": { "file": "models/parasaurolophus.glb", "length": null }
+  }
+}

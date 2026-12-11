@@ -1,0 +1,17 @@
+Jurassic Lab dinosaur models (models/*.glb)
+===========================================
+These eight models are ORIGINAL works created for this project. They were
+built entirely from code (tools/dinoFactory.js) and exported to glTF binary
+(.glb) with tools/build-models.mjs. No third-party meshes, scans, textures or
+AI-generated assets were used.
+
+Licence: CC0 1.0 Universal (public domain dedication).
+https://creativecommons.org/publicdomain/zero/1.0/
+
+They are stylised, low-poly scientific illustrations. Proportions follow
+published size estimates, but soft-tissue details (skin colour, patterns,
+exact feather coverage) are artistic choices — nobody knows these for sure.
+
+To use other models, replace a file with any GLB of the same name (for example
+from Quaternius' CC0 dinosaur pack) and keep a note of its licence here.
+The app re-centres and re-scales models automatically using models/manifest.json.
